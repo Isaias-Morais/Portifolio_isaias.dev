@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR" class="dark" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Isaías Morais | Backend Python Developer</title>
+    <meta
+      name="description"
+      content="Portfólio de Isaías Morais — Desenvolvedor Backend Python especializado em FastAPI, APIs RESTful, automação inteligente, integração com LLMs e arquitetura de software."
+    />
+    <meta name="author" content="Isaías Morais" />
+    <meta name="theme-color" content="#0A0A0A" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Isaías Morais | Backend Python Developer" />
+    <meta
+      property="og:description"
+      content="Desenvolvedor Backend Python focado em FastAPI, sistemas escaláveis, automação e engenharia de software."
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Isaías Morais | Backend Python Developer" />
+    <meta
+      name="twitter:description"
+      content="Desenvolvedor Backend Python focado em FastAPI, sistemas escaláveis, automação e engenharia de software."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Anti-FOUC theme initialization (defaults to dark) -->
+    <script>
+      (function () {
+        try {
+          var stored = window.localStorage.getItem('portfolio-theme');
+          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+          var root = document.documentElement;
+          root.classList.toggle('dark', theme === 'dark');
+          root.setAttribute('data-theme', theme);
+          root.style.colorScheme = theme;
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) {
+            metaTheme.setAttribute('content', theme === 'dark' ? '#0A0A0A' : '#FAFAFA');
+          }
+        } catch (_err) {
+          document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'dark');
+          document.documentElement.style.colorScheme = 'dark';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
