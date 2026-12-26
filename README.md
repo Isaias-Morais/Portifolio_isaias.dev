@@ -31,8 +31,8 @@ Portfólio profissional de **Isaías Morais de Lima** (*Backend Python Developer
     │   ├── githubFallback.ts         # Snapshot factual para uso offline ou sob rate-limit
     │   ├── profile.ts                # Dados de perfil, sobre mim, disponibilidade e links
     │   ├── skills.ts                 # Categorias técnicas (Backend, Banco de dados, Ferramentas, Frontend)
-    │   ├── projects.ts               # Estudos de caso (App Motoboy V2.1, JobsAgent, MiniApiMotoboy, Atlas)
-    │   ├── openSource.ts             # Contribuições reais em repositórios de terceiros
+    │   ├── projects.ts               # Estudos de caso (Entre Nós, App Motoboy V2.1, JobsAgent, MiniApiMotoboy, Atlas)
+    │   ├── openSource.ts             # Colaborações técnicas e contribuições externas (ASSISTEC, Safai_OS)
     │   └── timeline.ts               # Formação acadêmica e marcos cronológicos verificados
     └── components/
         ├── Navbar.tsx                # Navegação fixa, seção ativa, toggle de tema e menu mobile acessível
@@ -43,7 +43,7 @@ Portfólio profissional de **Isaías Morais de Lima** (*Backend Python Developer
         ├── ProjectCard.tsx           # Card interativo com status, métricas GitHub e ações
         ├── ProjectIllustration.tsx   # Diagramas SVG minimalistas da arquitetura de cada projeto
         ├── ProjectModal.tsx          # Modal acessível com os 8 tópicos completos do estudo de caso
-        ├── OpenSource.tsx            # Contribuições externas (ex.: PR #37 em TheVicky1/Safai_OS)
+        ├── OpenSource.tsx            # Projetos colaborativos e PRs externos (ASSISTEC, Safai_OS PR #37)
         ├── Timeline.tsx              # Linha do tempo vertical de formação e evolução técnica
         ├── Contact.tsx               # Links diretos com cópia e formulário acessível com fallback local
         └── Footer.tsx                # Rodapé minimalista com indicador da fonte dos dados do GitHub

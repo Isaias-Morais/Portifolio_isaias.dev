@@ -86,6 +86,7 @@ export type ProjectIllustrationType =
   | 'automation-agent'
   | 'ai-assistant'
   | 'delivery-platform'
+  | 'presence-pwa'
   | 'cli-tooling'
   | 'data-pipeline';
 
@@ -182,11 +183,21 @@ export interface OpenSourceContribution {
   /** URL to the repository. */
   repositoryUrl: string;
   /** Contribution classification. */
-  type: 'pull-request' | 'issue' | 'fork-contribution' | 'review' | 'commit';
+  type:
+    | 'pull-request'
+    | 'issue'
+    | 'fork-contribution'
+    | 'collaborative-project'
+    | 'review'
+    | 'commit';
   /** Title or short headline of the contribution. */
   title: string;
   /** Concise summary of what was contributed and why. */
   summary: string;
+  /** Optional detailed technical highlights rendered as bullets. */
+  highlights?: string[];
+  /** Optional concise metrics or audit indicators displayed on the card. */
+  metrics?: ProjectMetric[];
   /** Current state of the contribution. */
   status: 'merged' | 'open' | 'closed' | 'active';
   /** Direct link to the PR, issue, commit, or fork comparison. */
@@ -208,7 +219,7 @@ export interface TimelineEntry {
   /** Organization, institution, or project context. */
   organization?: string;
   /** Classification badge for visual differentiation. */
-  kind: 'experience' | 'education' | 'project' | 'milestone';
+  kind: 'experience' | 'education' | 'project' | 'collaboration' | 'milestone';
   /** Concise description of responsibilities or milestones. */
   description: string;
   /** Key bullet highlights. */

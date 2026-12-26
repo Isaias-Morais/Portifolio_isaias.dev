@@ -2,6 +2,104 @@ import type { ProjectCaseStudy } from '../types/portfolio';
 
 export const PROJECTS_DATA: ProjectCaseStudy[] = [
   {
+    id: 'entre-nos',
+    title: 'Entre Nós',
+    subtitle:
+      'PWA mobile-first (FastAPI + PostgreSQL 16 + React/TS) para casais à distância com confirmação mútua de reencontro',
+    shortDescription:
+      'Aplicação PWA em container único para exatamente duas pessoas acompanharem a contagem até o próximo encontro, com validação de presença no servidor via QR Code dinâmico (20 s) ou código curto (XXXX-XXXX), sem confiança no relógio do cliente.',
+    repoName: 'entre_nos',
+    category: 'Full-Stack API & PWA',
+    status: 'active',
+    featured: true,
+    illustration: 'presence-pwa',
+    year: '2026',
+    metrics: [
+      { label: 'Versão', value: '0.9.0-rc1' },
+      { label: 'Deploy', value: 'Docker Single Container' },
+    ],
+    problem:
+      'Aplicativos simples de contagem para casais dependem de cliques unilaterais e do horário local do dispositivo, abrindo brecha para inconsistências, registros duplicados em falhas de rede e perda de histórico.',
+    objective:
+      'Desenvolver um PWA mobile-first de orçamento zero (R$ 0,00/mês) onde o backend FastAPI e o PostgreSQL 16 são autoridade única sobre os contadores, exigindo confirmação mútua com evidência de presença validada no servidor.',
+    architecture: {
+      description:
+        'Monólito modular síncrono em Python/FastAPI servindo a API /api/v1/* e os arquivos estáticos do PWA React/TypeScript no mesmo container Docker multi-stage não-root (same-origin), respaldado por PostgreSQL 16 (10 tabelas, SELECT ... FOR UPDATE, índices únicos parciais) e 18 ADRs documentadas.',
+      layers: [
+        {
+          name: 'Frontend PWA & Acessibilidade',
+          responsibility:
+            'Interface mobile-first orientada a features com React, TypeScript strict, Vite, Tailwind CSS, TanStack Query, VitePWA/Workbox e temas Claro/Escuro + Sistema (WCAG 2.1 AA 40/40).',
+          technologies: ['React', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'VitePWA'],
+        },
+        {
+          name: 'Segurança, Sessão & Resiliência',
+          responsibility:
+            'Autenticação própria com Argon2id (19 MiB + semáforo), cookies HttpOnly; Secure; SameSite=Lax, CSRF HMAC determinístico, CSP estrita, rate limit e middleware de idempotência.',
+          technologies: ['Argon2id', 'CSRF HMAC', 'CSP', 'Idempotency'],
+        },
+        {
+          name: 'Domínio Modular (FastAPI)',
+          responsibility:
+            'Módulos desacoplados em backend/app/modules/ (auth, pairs, meetings, reunions, privacy) com validação Pydantic e polling curto (2,5–3 s) apenas durante sessões ativas.',
+          technologies: ['Python 3.12', 'FastAPI', 'Pydantic'],
+        },
+        {
+          name: 'Persistência & Concorrência',
+          responsibility:
+            'SQLAlchemy 2.0 síncrono (psycopg v3), Alembic e PostgreSQL 16 usando TIMESTAMPTZ + NOW() UTC, CHECK constraints, índices únicos parciais e SELECT ... FOR UPDATE.',
+          technologies: ['SQLAlchemy 2.0', 'Alembic', 'PostgreSQL 16', 'psycopg v3'],
+        },
+        {
+          name: 'Container Único & Automação',
+          responsibility:
+            'Dockerfile multi-stage não-root, docker-compose.yml (postgres:16-alpine), CI no GitHub Actions (ci.yml), backup diário criptografado (backup-pg.yml), limpeza automática (cleanup-db.yml), testes Pytest/Vitest/Playwright/k6 e gitleaks.',
+          technologies: ['Docker', 'GitHub Actions', 'Pytest', 'Playwright', 'k6'],
+        },
+      ],
+      dataFlow:
+        'PWA (QR 20s / Código Curto) -> FastAPI (Argon2id + CSRF + Idempotency) -> Módulos Sync -> PostgreSQL 16 (FOR UPDATE)',
+    },
+    technologies: [
+      'Python',
+      'FastAPI',
+      'PostgreSQL',
+      'SQLAlchemy',
+      'Alembic',
+      'Pydantic',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Docker',
+      'Pytest',
+      'Playwright',
+    ],
+    features: [
+      'Confirmação mútua de reencontro via QR Code dinâmico (20 s + 5 s de tolerância) ou código curto XXXX-XXXX (3 min, limite de 5 erros), compatível com Android e iOS Safari.',
+      'Relógio autoritativo no servidor (TIMESTAMPTZ / NOW() UTC) impedindo manipulação pelo horário do dispositivo.',
+      'Proteção contra duplicidade por chave de idempotência, índices únicos parciais e travas transacionais SELECT ... FOR UPDATE.',
+      'Autenticação Argon2id calibrada para containers de 256–512 MB RAM, cookies HttpOnly, proteção CSRF HMAC e auditoria de segurança/WCAG (Fases 8–14 concluídas; RC1 0.9.0-rc1).',
+      'Rotinas automatizadas via GitHub Actions para CI, pg_dump criptografado diário e limpeza de registros expirados, além de geração de tipos TypeScript via OpenAPI.',
+    ],
+    challenges: [
+      'Garantir prova de proximidade em Android e iOS Safari sem depender de Web Bluetooth/Web NFC ou apps nativos pagos, resolvido com QR dinâmico de curta duração e fallback por código curto.',
+      'Evitar condições de corrida e duplicidade de reencontros em redes móveis instáveis, mitigado com middleware de idempotência e bloqueios transacionais no PostgreSQL 16.',
+      'Rodar Argon2id com segurança dentro de limites de 256–512 MB de RAM em free tier, controlado via parâmetros calibrados (19 MiB, t=2, p=1) e semáforo de concorrência.',
+    ],
+    learnings: [
+      'Governança de engenharia com 18 ADRs, documentação viva de requisitos/segurança (STRIDE) e Security Gates por fase.',
+      'Escolha consciente de SQLAlchemy 2.0 síncrono com pool enxuto e container único same-origin para reduzir complexidade operacional e eliminar CORS complexo.',
+      'Integração entre contrato OpenAPI, geração de tipos TypeScript, testes automatizados (Pytest, Vitest, Playwright, k6) e auditoria WCAG 2.1 AA.',
+    ],
+    links: [
+      {
+        label: 'Repositório GitHub',
+        url: 'https://github.com/Isaias-Morais/entre_nos',
+        kind: 'github',
+      },
+    ],
+  },
+  {
     id: 'app-motoboy',
     title: 'App Motoboy V2.1',
     subtitle: 'Sistema full-stack (FastAPI + PostgreSQL + PWA) para gestão financeira e operacional de motoboys',

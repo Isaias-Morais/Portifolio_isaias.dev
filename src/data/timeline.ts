@@ -16,6 +16,52 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
     technologies: ['Python', 'SQL', 'Engenharia de Software'],
   },
   {
+    id: 'collab-assistec-2026-12',
+    period: 'Dez 2026 — Atual',
+    title: 'ASSISTEC — Auditoria Técnica, Segurança e Produção em Equipe',
+    organization: 'jonathasmaragogi/ASSISTEC',
+    kind: 'collaboration',
+    description:
+      'Atuação técnica direta em projeto colaborativo local-first para gestão de assistência técnica (O.S., clientes, estoque e financeiro), conduzindo auditoria de 74 arquivos (68 achados) e liderando a resolução de 100% dos 25 pontos críticos e altos até a entrega pronta para uso real.',
+    highlights: [
+      'Correção de bypasses RBAC entre perfis, rate limit atrás de proxy (trust proxy) e sessão global 401 via apiFetch.',
+      'SQLite em modo WAL com migrações atômicas (schema v14), cálculos em centavos inteiros e 101 testes automatizados (node:test).',
+      'Empacotamento Electron seguro, serviço Windows e servidor HTTPS nativo em Node com proxy reverso e suporte a SSE.',
+    ],
+    technologies: [
+      'Node.js',
+      'Express 5',
+      'SQLite',
+      'React 19',
+      'Electron',
+      'HTTPS/TLS',
+      'node:test',
+    ],
+  },
+  {
+    id: 'project-entre-nos-2026-12',
+    period: 'Dez 2026',
+    title: 'Entre Nós (0.9.0-rc1) — PWA Full-Stack com Confirmação Mútua',
+    organization: 'Isaias-Morais/entre_nos',
+    kind: 'project',
+    description:
+      'Desenvolvimento de aplicação PWA mobile-first em container único Docker (FastAPI, SQLAlchemy 2.0 sync, PostgreSQL 16, Alembic e React/TypeScript) com validação de presença no servidor via QR dinâmico e código curto.',
+    highlights: [
+      '10 regras invioláveis, idempotência e bloqueios transacionais SELECT ... FOR UPDATE para evitar duplicidades.',
+      'Autenticação Argon2id calibrada, cookies HttpOnly, CSRF HMAC e auditoria WCAG 2.1 AA (Claro e Escuro).',
+      'Rotinas GitHub Actions de CI, backup pg_dump criptografado e limpeza automática com Pytest, Vitest, Playwright e k6.',
+    ],
+    technologies: [
+      'Python',
+      'FastAPI',
+      'PostgreSQL',
+      'Alembic',
+      'React',
+      'TypeScript',
+      'Docker',
+    ],
+  },
+  {
     id: 'milestone-jobsagent-2026-12',
     period: 'Dez 2026',
     title: 'JobsAgent — Pipeline Assíncrono com LLM e PDF',

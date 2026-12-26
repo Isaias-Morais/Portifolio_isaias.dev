@@ -89,6 +89,100 @@ function DiagramNode({
   );
 }
 
+function PresencePwaDiagram({ markerId }: { markerId: string }) {
+  return (
+    <g>
+      <text
+        x={20}
+        y={24}
+        fill={COLORS.textMuted}
+        fontSize={8.5}
+        fontFamily="var(--font-mono)"
+        letterSpacing="0.06em"
+      >
+        MUTUAL_PRESENCE // FASTAPI + POSTGRESQL 16 + PWA
+      </text>
+
+      {/* PWA 2P */}
+      <DiagramNode x={20} y={54} w={80} h={52} label="PWA 2P" sublabel="QR 20s / Code" />
+      <line
+        x1={100}
+        y1={80}
+        x2={116}
+        y2={80}
+        stroke={COLORS.accent}
+        strokeWidth={1.3}
+        markerEnd={`url(#${markerId})`}
+      />
+
+      {/* FastAPI */}
+      <DiagramNode
+        x={118}
+        y={54}
+        w={88}
+        h={52}
+        label="FastAPI"
+        sublabel="Argon2id · CSRF"
+        highlighted
+      />
+      <line
+        x1={206}
+        y1={80}
+        x2={222}
+        y2={80}
+        stroke={COLORS.accent}
+        strokeWidth={1.3}
+        markerEnd={`url(#${markerId})`}
+      />
+
+      {/* Modules */}
+      <DiagramNode
+        x={224}
+        y={54}
+        w={88}
+        h={52}
+        label="Modules"
+        sublabel="Idempotency"
+        highlighted
+      />
+      <line
+        x1={312}
+        y1={80}
+        x2={328}
+        y2={80}
+        stroke={COLORS.accent}
+        strokeWidth={1.3}
+        markerEnd={`url(#${markerId})`}
+      />
+
+      {/* PostgreSQL 16 */}
+      <DiagramNode x={330} y={54} w={70} h={52} label="PGSQL 16" sublabel="FOR UPDATE" />
+
+      {/* Bottom status bar */}
+      <rect
+        x={20}
+        y={132}
+        width={380}
+        height={24}
+        rx={5}
+        fill={COLORS.elevated}
+        stroke={COLORS.borderSubtle}
+        strokeWidth={1}
+      />
+      <circle cx={32} cy={144} r={3} fill={COLORS.status} />
+      <text
+        x={42}
+        y={147}
+        fill={COLORS.textSecondary}
+        fontSize={8.5}
+        fontFamily="var(--font-mono)"
+      >
+        Docker Single Container · Alembic · WCAG AA · Pytest / Vitest / k6
+      </text>
+    </g>
+  );
+}
+
 function DeliveryPlatformDiagram({ markerId }: { markerId: string }) {
   return (
     <g>
@@ -540,6 +634,8 @@ export function ProjectIllustration({
 
   const renderDiagram = () => {
     switch (type) {
+      case 'presence-pwa':
+        return <PresencePwaDiagram markerId={arrowId} />;
       case 'delivery-platform':
         return <DeliveryPlatformDiagram markerId={arrowId} />;
       case 'automation-agent':

@@ -1,5 +1,6 @@
 import {
   Calendar,
+  CheckCircle2,
   CircleDot,
   ExternalLink,
   FileCode,
@@ -8,6 +9,7 @@ import {
   GitMerge,
   GitPullRequest,
   Info,
+  Users,
 } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import type { OpenSourceContribution } from '../types/portfolio';
@@ -40,6 +42,7 @@ const TYPE_LABEL: Record<OpenSourceContribution['type'], string> = {
   'pull-request': 'Pull Request',
   issue: 'Issue',
   'fork-contribution': 'Contribuição via Fork',
+  'collaborative-project': 'Projeto Colaborativo',
   review: 'Code Review',
   commit: 'Commit',
 };
@@ -81,6 +84,8 @@ function renderContributionIcon(contribution: OpenSourceContribution) {
       return <CircleDot className="w-4 h-4" aria-hidden="true" />;
     case 'fork-contribution':
       return <GitFork className="w-4 h-4" aria-hidden="true" />;
+    case 'collaborative-project':
+      return <Users className="w-4 h-4" aria-hidden="true" />;
     case 'commit':
     case 'review':
     default:
@@ -118,7 +123,7 @@ export function OpenSource({
               className="inline-block font-mono text-xs uppercase tracking-widest mb-2"
               style={{ color: 'var(--accent-primary)' }}
             >
-              // Open Source · Upstream
+              // Open Source &amp; Colaborações
             </span>
             <h2
               id="opensource-heading"
@@ -131,8 +136,9 @@ export function OpenSource({
               className="mt-3 text-sm sm:text-base leading-relaxed"
               style={{ color: 'var(--text-secondary)' }}
             >
-              Pull requests e melhorias enviadas a repositórios mantidos por
-              outros autores e comunidades, separados dos projetos autorais.
+              Contribuições técnicas em projetos colaborativos e pull requests
+              enviados a repositórios open source mantidos por outros autores,
+              separados dos projetos autorais.
             </p>
           </div>
 
@@ -240,12 +246,78 @@ export function OpenSource({
                     {item.summary}
                   </p>
 
-                  {/* Stats, Tech Tags & Direct Link */}
+                  {item.highlights && item.highlights.length > 0 ? (
+                    <ul className="space-y-2 mb-4">
+                      {item.highlights.map((highlight) => {
+                        const colonIndex = highlight.indexOf(':');
+                        const hasPrefix = colonIndex > 0 && colonIndex < 48;
+                        const prefix = hasPrefix
+                          ? highlight.slice(0, colonIndex + 1)
+                          : null;
+                        const body = hasPrefix
+                          ? highlight.slice(colonIndex + 1).trimStart()
+                          : highlight;
+
+                        return (
+                          <li
+                            key={highlight}
+                            className="flex items-start gap-2.5 text-sm leading-relaxed"
+                            style={{ color: 'var(--text-secondary)' }}
+                          >
+                            <CheckCircle2
+                              className="mt-0.5 h-4 w-4 shrink-0"
+                              style={{ color: 'var(--accent-primary)' }}
+                              aria-hidden="true"
+                            />
+                            <span>
+                              {prefix ? (
+                                <strong
+                                  className="font-medium"
+                                  style={{ color: 'var(--text-primary)' }}
+                                >
+                                  {prefix}{' '}
+                                </strong>
+                              ) : null}
+                              {body}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  ) : null}
+
+                  {/* Stats, Metrics, Tech Tags & Direct Link */}
                   <div
                     className="flex flex-wrap items-center justify-between gap-4 pt-3.5 border-t"
                     style={{ borderColor: 'var(--border-subtle)' }}
                   >
                     <div className="flex flex-wrap items-center gap-2">
+                      {item.metrics && item.metrics.length > 0 ? (
+                        <div className="flex flex-wrap items-center gap-2 mr-1">
+                          {item.metrics.map((metric) => (
+                            <span
+                              key={`${item.id}-${metric.label}`}
+                              className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-mono text-[11px]"
+                              style={{
+                                backgroundColor: 'var(--bg-primary)',
+                                borderColor: 'var(--border-subtle)',
+                                color: 'var(--text-secondary)',
+                              }}
+                            >
+                              <span style={{ color: 'var(--text-muted)' }}>
+                                {metric.label}:
+                              </span>
+                              <span
+                                className="font-medium"
+                                style={{ color: 'var(--text-primary)' }}
+                              >
+                                {metric.value}
+                              </span>
+                            </span>
+                          ))}
+                        </div>
+                      ) : null}
+
                       {hasStats ? (
                         <div className="flex flex-wrap items-center gap-2 mr-1">
                           {stats.commits ? (

@@ -5,6 +5,7 @@ import {
   FolderGit2,
   GitCommitHorizontal,
   GraduationCap,
+  Users,
 } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import type { TimelineEntry } from '../types/portfolio';
@@ -27,6 +28,10 @@ const KIND_META: Record<TimelineEntry['kind'], KindMetadata> = {
   project: {
     label: 'Projeto',
     icon: FolderGit2,
+  },
+  collaboration: {
+    label: 'Colaboração',
+    icon: Users,
   },
   milestone: {
     label: 'Marco técnico',

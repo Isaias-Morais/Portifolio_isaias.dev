@@ -39,13 +39,13 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         name: 'PostgreSQL',
         level: 'proficient',
         context:
-          'Banco relacional principal do App Motoboy V2.1 com driver psycopg e migrações SQL.',
+          'Banco relacional principal no App Motoboy V2.1 e no Entre Nós (PostgreSQL 16, driver psycopg e migrações Alembic).',
       },
       {
         name: 'SQLite',
         level: 'proficient',
         context:
-          'Persistência embarcada leve para deduplicação no JobsAgent e prototipagem rápida na MiniApiMotoboy.',
+          'Persistência embarcada no JobsAgent e MiniApiMotoboy, além de modo WAL e migrações atômicas no ASSISTEC.',
       },
       {
         name: 'SQLAlchemy',
@@ -72,13 +72,13 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         name: 'GitHub',
         level: 'proficient',
         context:
-          'Hospedagem de repositórios, fluxo de forks/Pull Requests e revisão em projetos open source.',
+          'Hospedagem, CI/GitHub Actions, colaboração técnica em equipe (ASSISTEC) e PRs open source.',
       },
       {
         name: 'Docker',
         level: 'familiar',
         context:
-          'Uso de apoio para containers locais de banco de dados e padronização de ambiente.',
+          'Container único multi-stage e docker-compose com PostgreSQL 16 no projeto Entre Nós.',
       },
       {
         name: 'Linux',
