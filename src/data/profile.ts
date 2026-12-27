@@ -11,8 +11,8 @@ const CONTACT_LINKS: ProfileContactLink[] = [
   },
   {
     label: 'LinkedIn',
-    url: 'https://www.linkedin.com/in/isaias-morais-058914305',
-    handle: 'isaias-morais-058914305',
+    url: 'https://www.linkedin.com/in/isaias-morais-dev',
+    handle: 'isaias-morais-dev',
     kind: 'linkedin',
   },
   ...(CONTACT_EMAIL
